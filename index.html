@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+/* Intro */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from {opacity: 0.2;}
+    to {opacity: 1;}
+}
+
+/* Countdown */
+#countdown {
+    font-size: 70px;
+    margin-top: 100px;
+    display: none;
+}
+
+/* Cake */
+#cake {
+    width: 230px;
+    display: none;
+    margin-top: 30px;
+}
+
+/* Knife */
+#knife {
+    width: 120px;
+    position: absolute;
+    top: 300px;
+    left: -200px;
+    transition: 1s;
+}
+
+/* Message typing */
+#message {
+    font-size: 26px;
+    margin-top: 20px;
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Photo */
+#photo {
+    width: 230px;
+    border-radius: 20px;
+    margin-top: 20px;
+    display: none;
+    box-shadow: 0 0 30px hotpink;
+}
+
+/* Secret button */
+#secretBtn {
+    margin-top: 20px;
+    display: none;
+    padding: 10px 20px;
+    background: pink;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Secret message */
+#secret {
+    display: none;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+canvas {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">✨ Tap for something special ✨</div>
+
+<div id="countdown"></div>
+
+<img id="cake" src="https://i.imgur.com/8QfQY6M.png">
+<img id="knife" src="https://i.imgur.com/5QFZ6GQ.png">
+
+<div id="message"></div>
+
+<img id="photo" src="YOUR_PHOTO.jpg">
+
+<button id="secretBtn">Tap for secret 💌</button>
+<div id="secret">You are truly special to me 😊</div>
+
+<audio id="music" loop>
+<source src="YOUR_MUSIC.mp3">
+</audio>
+
+<!-- Optional Voice -->
+<audio id="voice">
+<source src="YOUR_VOICE.mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// Stars background
+for (let i = 0; i < 100; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(star);
+}
+
+// Intro click
+document.getElementById("intro").onclick = () => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("music").play();
+    startCountdown();
+};
+
+// Countdown
+function startCountdown() {
+    let count = 3;
+    let cd = document.getElementById("countdown");
+    cd.style.display = "block";
+
+    let int = setInterval(() => {
+        cd.innerText = count;
+        count--;
+
+        if (count < 0) {
+            clearInterval(int);
+            cd.style.display = "none";
+            showCake();
+        }
+    }, 1000);
+}
+
+// Show cake
+function showCake() {
+    document.getElementById("cake").style.display = "block";
+    document.getElementById("knife").style.left = "50%";
+}
+
+// Knife cut
+document.getElementById("knife").onclick = () => {
+    document.getElementById("knife").style.top = "360px";
+    showMessage();
+    startFireworks();
+    createHearts();
+};
+
+// Typing message
+function showMessage() {
+    let text = "Happy Birthday 😊 Stay amazing always ✨";
+    let i = 0;
+    let msg = document.getElementById("message");
+
+    function type() {
+        if (i < text.length) {
+            msg.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 50);
+        } else {
+            document.getElementById("photo").style.display = "block";
+            document.getElementById("secretBtn").style.display = "inline-block";
+        }
+    }
+    type();
+}
+
+// Secret message
+document.getElementById("secretBtn").onclick = () => {
+    document.getElementById("secret").style.display = "block";
+    document.getElementById("voice").play();
+};
+
+// Hearts
+function createHearts() {
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "❤️";
+        h.style.left = Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }, 300);
+}
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function burst() {
+    let x = Math.random()*canvas.width;
+    let y = Math.random()*canvas.height/2;
+
+    for (let i=0;i<70;i++){
+        particles.push({
+            x,y,
+            dx:(Math.random()-0.5)*7,
+            dy:(Math.random()-0.5)*7,
+            life:100
+        });
+    }
+}
+
+function animate() {
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+        ctx.fillStyle="white";
+        ctx.fillRect(p.x,p.y,2,2);
+        p.x+=p.dx;
+        p.y+=p.dy;
+        p.life--;
+        if(p.life<=0) particles.splice(i,1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+function startFireworks() {
+    setInterval(burst,500);
+    animate();
+}
+</script>
+
+</body>
+</html>
